@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Matematika Seru!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Stars background -->
+  <div class="stars-bg" id="starsBg"></div>
+
+  <!-- Confetti container -->
+  <div id="confettiContainer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">🌟 MatematikaSeru!</div>
+    <div class="score-bar">
+      <div class="score-item">
+        <span class="score-icon">⭐</span>
+        <span id="totalScore">0</span>
+      </div>
+      <div class="score-item streak-box" id="streakBox">
+        <span class="score-icon">🔥</span>
+        <span id="streakCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Home Screen -->
+  <div id="homeScreen" class="screen active">
+    <div class="home-hero">
+      <div class="hero-emoji bounce">🧮</div>
+      <h1 class="hero-title">Belajar Matematika<br/><span class="highlight">Bareng Aku!</span></h1>
+      <p class="hero-sub">Pilih topik yang mau kamu pelajari</p>
+    </div>
+
+    <div class="menu-grid">
+      <button class="menu-card" onclick="startGame('perkalian')" style="--card-color:#FF6B6B; --card-shadow:#c0392b;">
+        <div class="card-emoji">✖️</div>
+        <div class="card-title">Perkalian</div>
+        <div class="card-desc">Latihan kali-kalian!</div>
+      </button>
+
+      <button class="menu-card" onclick="startGame('pembagian')" style="--card-color:#4ECDC4; --card-shadow:#17a589;">
+        <div class="card-emoji">➗</div>
+        <div class="card-title">Pembagian</div>
+        <div class="card-desc">Bagi-bagi yuk!</div>
+      </button>
+
+      <button class="menu-card" onclick="startGame('jam')" style="--card-color:#FFE66D; --card-shadow:#d4ac0d; color:#333;">
+        <div class="card-emoji">🕐</div>
+        <div class="card-title">Baca Jam</div>
+        <div class="card-desc">Jam berapa sekarang?</div>
+      </button>
+
+      <button class="menu-card" onclick="startGame('statistik')" style="--card-color:#A29BFE; --card-shadow:#6c5ce7;">
+        <div class="card-emoji">📊</div>
+        <div class="card-title">Statistik</div>
+        <div class="card-desc">Mean, modus, median!</div>
+      </button>
+    </div>
+
+    <div class="badge-section">
+      <h3>🏅 Lencana Kamu</h3>
+      <div class="badges" id="badgeDisplay"></div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <div class="game-header">
+      <button class="back-btn" onclick="goHome()">← Kembali</button>
+      <div class="game-info">
+        <span id="gameTitle" class="game-title-label"></span>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="questionNum">1/10</span>
+        </div>
+      </div>
+      <div class="lives">
+        <span id="life1">❤️</span>
+        <span id="life2">❤️</span>
+        <span id="life3">❤️</span>
+      </div>
+    </div>
+
+    <!-- Perkalian & Pembagian -->
+    <div id="mathPanel" class="panel">
+      <div class="question-card" id="questionCard">
+        <div class="question-text" id="questionText"></div>
+      </div>
+      <div class="answer-grid" id="answerGrid"></div>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+    </div>
+
+    <!-- Jam -->
+    <div id="clockPanel" class="panel" style="display:none;">
+      <div class="clock-container">
+        <svg id="clockSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Clock face -->
+          <circle cx="100" cy="100" r="95" fill="#FFF9F0" stroke="#FF6B6B" stroke-width="6"/>
+          <circle cx="100" cy="100" r="5" fill="#FF6B6B"/>
+          <!-- Hour marks -->
+          <g id="hourMarks"></g>
+          <!-- Hour numbers -->
+          <g id="hourNums"></g>
+          <!-- Hands -->
+          <line id="hourHand" x1="100" y1="100" x2="100" y2="45" stroke="#2d3436" stroke-width="7" stroke-linecap="round"/>
+          <line id="minHand" x1="100" y1="100" x2="100" y2="28" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="clock-question" id="clockQuestion">Pukul berapa jarum jam ini menunjuk?</p>
+      <div class="answer-grid" id="clockAnswerGrid"></div>
+      <div class="feedback-msg" id="clockFeedbackMsg"></div>
+    </div>
+
+    <!-- Statistik -->
+    <div id="statsPanel" class="panel" style="display:none;">
+      <div class="stats-card" id="statsCard">
+        <div class="stats-question" id="statsQuestion"></div>
+        <div class="data-set" id="dataSet"></div>
+      </div>
+      <div class="answer-grid" id="statsAnswerGrid"></div>
+      <div class="feedback-msg" id="statsFeedbackMsg"></div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="resultScreen" class="screen">
+    <div class="result-container">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <h2 class="result-title" id="resultTitle"></h2>
+      <div class="result-score">
+        <div class="score-circle">
+          <span id="resultCorrect">0</span>
+          <small>/ 10</small>
+        </div>
+        <div class="score-stars" id="scoreStars"></div>
+      </div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="result-badge" id="resultBadge"></div>
+      <div class="result-btns">
+        <button class="btn-retry" onclick="retryGame()">🔁 Coba Lagi</button>
+        <button class="btn-home" onclick="goHome()">🏠 Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
